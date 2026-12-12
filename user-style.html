@@ -612,7 +612,7 @@ async function loadUserProfile() {
     }
 
     try {
-        const playerRes = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(queryTarget)}`);
+        const playerRes = await fetch(`/api/playerdb?query=${encodeURIComponent(queryTarget)}`);
         if (!playerRes.ok) throw new Error("Игрок не найден в базе Minecraft.");
         
         const playerData = await playerRes.json();
@@ -625,8 +625,8 @@ async function loadUserProfile() {
         const uuid = player.id;
         const rawId = player.raw_id;
         updateFavicon(rawId, username);
-        const avatarUrl = `https://nmsr.nickac.dev/face/${rawId}`;
-        const fullBodyUrl = `https://nmsr.nickac.dev/fullbodyiso/${rawId}`;
+        const avatarUrl = `/api/skin?type=face&id=${encodeURIComponent(rawId)}`;
+        const fullBodyUrl = `/api/skin?type=fullbodyiso&id=${encodeURIComponent(rawId)}`;
         const nameMcUrl = `https://namemc.com/profile/${uuid}`;
 
         let registeredText = '';
@@ -801,7 +801,8 @@ async function updateFavicon(rawId, username) {
     const favicon = document.getElementById('dynamic-favicon');
     if (!favicon) return;
 
-    const avatarUrl = `https://nmsr.nickac.dev/face/${rawId}`;
+    const avatarUrl = `/api/skin?type=face&id=${encodeURIComponent(rawId)}`;
+    
 
     const loadImage = (url) => new Promise((resolve, reject) => {
         const img = new Image();
@@ -843,7 +844,7 @@ function renderNextChunk() {
 
     const html = nextChunk.map(item => `
         <a href="/user/${item.username}" class="follow-user-item">
-            <img src="https://nmsr.nickac.dev/face/${item.uuid.replace(/-/g,'')}" class="follow-user-avatar">
+            <img src="/api/skin?type=face&id=${encodeURIComponent(item.uuid.replace(/-/g, ''))}" class="follow-user-avatar">
             <span class="follow-user-name">${item.username}</span>
         </a>
     `).join('');
