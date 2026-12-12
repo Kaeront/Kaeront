@@ -45,6 +45,7 @@
         .user-card {
             background: #0f0f0f;
             border: 2px solid #000;
+            border-radius: 40px;
             padding: 40px;
             display: flex;
             flex-direction: column;
@@ -87,18 +88,6 @@
             height: 100%;
             border-radius: 3px 3px 32px 3px;
             display: block;
-        }
-
-        .avatar-status-dot {
-            position: absolute;
-            bottom: -4px;
-            right: -4px;
-            width: 32px;
-            height: 32px;
-            border-radius: 25%;
-            background: #FF5555;
-            z-index: 0;
-            mask-image: radial-gradient(circle at top left, transparent 69.5%, black 70%);
         }
 
         /* Выпадающее меню с UUID */
@@ -749,10 +738,7 @@ async function loadUserProfile() {
                 </div>
                 <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
 
-                    <div class="user-avatar-wrapper">
-                        <img src="${avatarUrl}" class="user-avatar">
-                        <div class="avatar-status-dot" style="background: ${statusColor};"></div>
-                    </div>
+                    <img src="${avatarUrl}" class="user-avatar">
 
                     <div class="username-container">
                         <h1 class="user-name">${username}</h1>
