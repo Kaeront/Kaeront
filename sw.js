@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaeront-assets-v3';
+const CACHE_NAME = 'kaeront-assets-v4';
 const OFFLINE_URL = '/offline.html';
 
 // Полный список ресурсов для верстки оффлайн-страницы
@@ -51,6 +51,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     // Игнорируем все не-GET запросы (POST, OPTIONS и т.д.)
     if (event.request.method !== 'GET') return;
+
+    // Не перехватываем и не кэшируем API-запросы
+    const url = new URL(event.request.url);
+    if (url.pathname.startsWith('/api/')) return;
 
     // 3.1. Переходы по страницам (HTML)
     if (event.request.mode === 'navigate') {
