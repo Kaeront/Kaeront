@@ -21,6 +21,11 @@ const globalStyles = `
         transition: padding-top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
+    * {
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+        -webkit-tap-highlight-color: transparent;
+    }
+
     ::selection { color: #000; background: var(--accent); }
 
     @font-face {
