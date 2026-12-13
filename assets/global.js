@@ -231,7 +231,7 @@ const injectHTML = {
             try {
                 const payload = JSON.parse(atob(token.split('.')[1]));
                 if (payload.exp * 1000 > Date.now() && payload.sub) {
-                    authElement = `<a href="/user/${payload.sub}" title="Профиль"><img src="https://nmsr.nickac.dev/face/${payload.sub}" class="nav-user-head" alt="Профиль"></a>`;
+                    authElement = `<a href="/user/${payload.sub}" title="Профиль"><img src="https://nmsr.nickac.dev/face/${payload.sub}" class="nav-user-head" alt="Профиль ${payload.sub}" loading="lazy" onerror="this.onerror=null; this.src=(this.alt === 'Система' ? '/assets/island.png' : '/assets/silhouette.png');"></a>`;                                                    
                 } else {
                     localStorage.removeItem('kaeront_access_token');
                 }
